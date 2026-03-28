@@ -1,7 +1,10 @@
+export type Yuan = number;
+export type Fen = number;
+
 export interface Product {
   id: number;
   name: string;
-  price: number; // BUG: stored as float (e.g. 0.1, 0.2)
+  price: Yuan;
   image: string;
   category: string;
 }
@@ -14,6 +17,7 @@ export interface CartItem {
 export interface Order {
   id: string;
   items: CartItem[];
-  totalAmount: number;
+  totalAmount: Yuan;
+  totalAmountInFen?: Fen;
   createdAt: string;
 }
