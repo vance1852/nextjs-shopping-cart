@@ -1,4 +1,5 @@
-import { Yuan, Fen } from "../types";
+
+import { Yuan, Fen } from '../types';
 
 export function yuanToFen(yuan: Yuan): Fen {
   return Math.round(yuan * 100);
@@ -13,9 +14,7 @@ export function calculateLineTotal(price: Yuan, quantity: number): Fen {
   return priceInFen * quantity;
 }
 
-export function calculateCartTotal(
-  items: { price: Yuan; quantity: number }[],
-): Fen {
+export function calculateCartTotal(items: { price: Yuan; quantity: number }[]): Fen {
   return items.reduce((sum, item) => {
     const lineTotal = calculateLineTotal(item.price, item.quantity);
     return sum + lineTotal;

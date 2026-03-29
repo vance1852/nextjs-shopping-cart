@@ -1,7 +1,7 @@
 "use client";
 
 import { Product } from "../types";
-import { formatPrice } from "../utils/price";
+import { formatPrice, yuanToFen } from "../utils/price";
 
 interface ProductListProps {
   products: Product[];
@@ -47,7 +47,7 @@ export default function ProductList({
               marginBottom: 12,
             }}
           >
-            {formatPrice(product.price)}
+            {formatPrice(yuanToFen(product.price))}
           </div>
           <button
             onClick={() => onAddToCart(product)}
