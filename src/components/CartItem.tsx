@@ -1,7 +1,7 @@
 "use client";
 
 import { CartItem as CartItemType } from "../types";
-import { calculateLineTotal, formatPrice } from "../utils/price";
+import { calculateLineTotal, formatPrice, yuanToFen } from "../utils/price";
 
 interface CartItemProps {
   item: CartItemType;
@@ -42,7 +42,7 @@ export default function CartItemRow({
       <div>
         <strong style={{ fontSize: 15 }}>{item.product.name}</strong>
         <div style={{ color: "#888", fontSize: 13, marginTop: 2 }}>
-          单价：{formatPrice(item.product.price)}
+          单价：{formatPrice(yuanToFen(item.product.price))}
         </div>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>

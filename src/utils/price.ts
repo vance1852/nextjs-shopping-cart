@@ -1,15 +1,27 @@
-// BUG: All price calculations use raw floating-point arithmetic.
-// This causes precision errors like 0.1 + 0.2 = 0.30000000000000004
 
-export function calculateLineTotal(price: number, quantity: number): number {
-  return price * quantity; // BUG: float multiplication
+import { Yuan, Fen } from '../types';
+
+export function yuanToFen(yuan: Yuan): Fen {
+  return Math.round(yuan * 100);
 }
 
-export function calculateCartTotal(items: { price: number; quantity: number }[]): number {
-  // BUG: accumulating float additions
-  return items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+export function fenToYuan(fen: Fen): Yuan {
+  return fen / 100;
 }
 
-export function formatPrice(price: number): string {
-  return `¥${price}`; // BUG: no rounding, shows raw float like ¥0.30000000000000004
+export function calculateLineTotal(price: Yuan, quantity: number): Fen {
+  const priceInFen = yuanToFen(price);
+  return priceInFen * quantity;
+}
+
+export function calculateCartTotal(items: { price: Yuan; quantity: number }[]): Fen {
+  return items.reduce((sum, item) => {
+    const lineTotal = calculateLineTotal(item.price, item.quantity);
+    return sum + lineTotal;
+  }, 0);
+}
+
+export function formatPrice(fen: Fen): string {
+  const yuan = fenToYuan(fen);
+  return `¥${yuan.toFixed(2)}`;
 }
