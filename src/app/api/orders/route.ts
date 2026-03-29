@@ -1,12 +1,19 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-// BUG: Server-side order validation also uses raw float arithmetic
-// This means the backend doesn't catch the precision error either
-
 interface OrderItem {
   productId: number;
   price: number;
   quantity: number;
+}
+
+// Convert price from yuan (float) to cents (integer) to avoid floating point precision errors
+function toCents(price: number): number {
+  return Math.round(price * 100);
+}
+
+// Convert cents (integer) back to yuan (float)
+function toYuan(cents: number): number {
+  return cents / 100;
 }
 
 export async function POST(request: NextRequest) {
@@ -17,13 +24,18 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'No items in order' }, { status: 400 });
   }
 
-  // BUG: float arithmetic for total validation
-  const totalAmount = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  // Use integer cents calculation to avoid precision errors
+  const totalAmountInCents = items.reduce((sum, item) => {
+    const itemTotalInCents = toCents(item.price) * item.quantity;
+    return sum + itemTotalInCents;
+  }, 0);
+  
+  const totalAmount = toYuan(totalAmountInCents);
 
   const order = {
     id: Date.now().toString(),
     items,
-    totalAmount, // This will have precision errors
+    totalAmount,
     createdAt: new Date().toISOString(),
   };
 
